@@ -9,22 +9,22 @@ from matplotlib.patches import Rectangle
 class CTM_Model:
     def __init__(self, N=50, T=100):
         """
-        CTM 带有柔和视觉参数，并移除了报错拦截
+        CTM with softened visual parameters and disabled strict error interception.
         """
         self.N = int(N)
         self.T = int(T)
 
-        # 恢复能产生完美视觉延展性的参数
+        # Parameters tuned for visually smooth wave propagation.
         self.v_f = 2.0
         self.q_max = 10.0
         self.rho_jam = 10.0
         self.w = 0.5
 
-        # 归一化网格
+        # Normalized grid.
         self.delta_t = 1.0
         self.delta_x = 1.0
 
-        # 主动注释掉 CFL 物理防错机制，允许产生视觉上的扩散与平滑
+        # CFL safety checks are intentionally disabled to allow visual diffusion/smoothing.
         # cfl_forward = self.v_f * self.delta_t / self.delta_x
         # cfl_backward = self.w * self.delta_t / self.delta_x
         # if cfl_forward > 1.0 or cfl_backward > 1.0:
@@ -261,10 +261,10 @@ class TrafficGUI:
         ttk.Label(frame, text=label).pack(side=tk.LEFT)
         var = tk.DoubleVar(value=default)
         
-        # 智能判断步长：如果是0.4~1.0的浮点数，步长设为0.05；其余设为1
+        # Choose step size automatically: 0.05 for fractional ranges, otherwise 1.
         step = 0.05 if max_v <= 1.0 else 1.0
         
-        # 换成带有加减微调箭头的 Spinbox
+        # Use a Spinbox so users can fine-tune with arrows or keyboard input.
         spinbox = ttk.Spinbox(frame, from_=min_v, to=max_v, increment=step, textvariable=var, width=8)
         spinbox.pack(side=tk.RIGHT, padx=5)
         return var
